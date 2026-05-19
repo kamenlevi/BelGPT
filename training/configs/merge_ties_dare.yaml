@@ -1,0 +1,16 @@
+# mergekit config: TIES + DARE on N LoRA branches.
+# `models` and `out_path` are filled in at runtime by training/merge.py.
+
+merge_method: ties
+base_model: __BASE_MODEL__
+parameters:
+  normalize: true
+  int8_mask: false
+dtype: bfloat16
+tokenizer_source: base
+models:
+  # Each entry is appended by training/merge.py from --branch-paths.
+  - model: __PLACEHOLDER__
+    parameters:
+      weight: 1.0
+      density: 0.7

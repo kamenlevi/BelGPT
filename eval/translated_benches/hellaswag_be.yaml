@@ -1,0 +1,19 @@
+task: hellaswag_be
+group: belgpt_translated
+dataset_path: belgpt/hellaswag-be
+output_type: multiple_choice
+validation_split: validation
+
+doc_to_text: "{{activity_label}}: {{ctx_a}} {{ctx_b.capitalize()}}"
+doc_to_choice: "{{endings}}"
+doc_to_target: "{{label}}"
+
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+
+num_fewshot: 10

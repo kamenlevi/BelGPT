@@ -1,0 +1,26 @@
+# Named SFT mixes. Each mix concatenates several HF datasets.
+# `field` must contain messages in OpenAI format (list of {role, content}).
+# Add your own native Belarusian instruction dataset here once collected.
+
+mixes:
+  - name: tulu_be_v0
+    description: Translated Tulu + filtered OpenAssistant + your native Belarusian set.
+    sources:
+      - name: allenai/tulu-3-sft-mixture
+        config: default
+        split: train
+        field: messages
+      - name: OpenAssistant/oasst1
+        config: default
+        split: train
+        field: messages
+      # Add your native Belarusian dataset here, e.g.:
+      # - name: belgpt/be-instructions-v0
+      #   field: messages
+
+  - name: be_native_only
+    description: Native Belarusian instructions only; smallest, highest quality.
+    sources:
+      # Placeholder — replace with the actual HF repo once published.
+      - name: belgpt/be-instructions-v0
+        field: messages

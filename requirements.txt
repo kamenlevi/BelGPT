@@ -1,0 +1,27 @@
+# Pinned for reproducibility. Generated to match pyproject.toml extras.
+# Use `pip install -e ".[data,train,eval]"` to install via pyproject instead.
+pyyaml==6.0.2
+click==8.1.7
+tqdm==4.66.5
+rich==13.8.1
+huggingface-hub==0.25.1
+datasets==3.0.0
+transformers==4.45.2
+tokenizers==0.20.0
+sentencepiece==0.2.0
+
+# data
+datatrove[all]==0.3.0
+fasttext-wheel==0.9.2
+
+# train (CUDA 12.x assumed; pin torch via index-url in CI)
+torch==2.4.1
+accelerate==0.34.2
+peft==0.13.0
+trl==0.11.1
+deepspeed==0.15.1
+bitsandbytes==0.43.3
+wandb==0.18.1
+
+# eval
+lm-eval==0.4.4

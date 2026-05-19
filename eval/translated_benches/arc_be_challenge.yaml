@@ -1,0 +1,20 @@
+task: arc_be_challenge
+group: belgpt_translated
+dataset_path: belgpt/arc-be
+dataset_name: ARC-Challenge
+output_type: multiple_choice
+test_split: test
+
+doc_to_text: "Пытанне: {{question}}\nАдказ:"
+doc_to_choice: "{{choices.text}}"
+doc_to_target: "{{choices.label.index(answerKey)}}"
+
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+
+num_fewshot: 25

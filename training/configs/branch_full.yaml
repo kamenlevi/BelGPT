@@ -1,0 +1,39 @@
+# Full-parameter (no LoRA) branch config — only use on 8x H100 80GB or better.
+
+model:
+  base: Qwen/Qwen2.5-7B
+  attn_implementation: flash_attention_2
+  torch_dtype: bfloat16
+
+lora:
+  enabled: false
+
+data:
+  seq_len: 4096
+  pack: true
+
+optim:
+  optimizer: adamw_torch_fused
+  lr: 5.0e-5
+  end_lr: 5.0e-6
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  weight_decay: 0.1
+  warmup_steps: 200
+  scheduler: cosine
+  grad_clip: 1.0
+
+train:
+  max_steps: 1500
+  per_device_batch_size: 1
+  grad_accum_steps: 32
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 10
+  save_steps: 500
+  save_total_limit: 1
+  seed: 1337
+
+deepspeed:
+  enabled: true
+  zero_stage: 3

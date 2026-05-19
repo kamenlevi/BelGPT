@@ -1,0 +1,113 @@
+# Belarusian-first continued-pretraining sources.
+# Each entry is consumed by data/pipeline/fetch.py.
+#
+# kind:
+#   hf       - HuggingFace dataset (load_dataset)
+#   hf_lang  - HuggingFace multilingual dataset, filtered by 'lang' field
+#   url      - direct URL (.bz2 / .xml / .tar.gz / .jsonl[.gz])
+#   git      - git clone (used for small curated repos)
+#
+# stage:
+#   primary  - target-language (Belarusian) data
+#   replay   - English / Russian / code for forgetting mitigation
+#   eval     - held-out, never enters training shards
+#
+# license_ok: set to true ONLY after a human has reviewed the license.
+
+belarusian_primary:
+  - id: wikipedia_be
+    kind: hf
+    name: wikimedia/wikipedia
+    config: "20231101.be"
+    text_field: text
+    stage: primary
+    license_ok: true   # CC-BY-SA-4.0
+    notes: "Latest Wikipedia dump for Belarusian. Highest quality target text."
+
+  - id: oscar_be
+    kind: hf_lang
+    name: oscar-corpus/OSCAR-2301
+    config: be
+    text_field: text
+    stage: primary
+    license_ok: false  # requires gated access acceptance
+    notes: "Needs HF gated-dataset accept on the OSCAR repo."
+
+  - id: mc4_be
+    kind: hf_lang
+    name: allenai/c4
+    config: multilingual
+    lang: be
+    text_field: text
+    stage: primary
+    license_ok: true   # ODC-BY
+
+  - id: culturax_be
+    kind: hf
+    name: uonlp/CulturaX
+    config: be
+    text_field: text
+    stage: primary
+    license_ok: false  # gated; review per-sub-source license
+
+  - id: hplt_be
+    kind: hf
+    name: HuggingFaceFW/fineweb-2
+    config: bel_Cyrl
+    text_field: text
+    stage: primary
+    license_ok: true   # ODC-BY
+    notes: "FineWeb-2 Belarusian (Cyrillic). Mid-quality web."
+
+  - id: tatoeba_be
+    kind: hf
+    name: Helsinki-NLP/tatoeba_mt
+    config: bel-eng
+    text_field: sourceString
+    stage: primary
+    license_ok: true   # CC-BY 2.0 FR
+
+  - id: ud_be_hse
+    kind: git
+    name: https://github.com/UniversalDependencies/UD_Belarusian-HSE
+    text_field: sentences
+    stage: primary
+    license_ok: true   # CC-BY-NC-SA-4.0 (research use only)
+
+# Belarusian English/Russian "replay" — keep base reasoning intact.
+replay:
+  - id: fineweb_edu_en_sample
+    kind: hf
+    name: HuggingFaceFW/fineweb-edu
+    config: sample-10BT
+    text_field: text
+    stage: replay
+    max_docs: 2_000_000
+    license_ok: true   # ODC-BY
+
+  - id: culturax_ru_sample
+    kind: hf
+    name: uonlp/CulturaX
+    config: ru
+    text_field: text
+    stage: replay
+    max_docs: 1_000_000
+    license_ok: false  # gated; sample only
+
+  - id: starcoder2_sample
+    kind: hf
+    name: bigcode/the-stack-v2-dedup
+    config: default
+    text_field: content
+    stage: replay
+    max_docs: 200_000
+    license_ok: true   # permissive subset only — see filter
+
+# Native Belarusian benchmarks — never train on these.
+eval_holdout:
+  - id: belarusian_glue
+    kind: hf
+    name: paul-rottger/belarusian-glue   # placeholder; update to canonical repo after release
+    stage: eval
+    license_ok: false  # check on release
+    notes: "BelarusianGLUE, ACL 2025. Source: aclanthology.org/2025.acl-long.25"

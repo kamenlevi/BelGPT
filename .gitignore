@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+.env
+
+# Models & data (huge, never commit)
+data/raw/
+data/cleaned/
+data/shards/
+data/kenlm/
+models/
+checkpoints/
+runs/
+wandb/
+*.bin
+*.safetensors
+*.gguf
+*.arrow
+*.parquet
+
+# Tokenizer artifacts
+tokenizer/artifacts/
+*.model
+*.vocab
+
+# Local config / secrets
+.hf_token
+.wandb_key
+*.local.yaml
+
+# IDE
+.vscode/
+.idea/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# OS
+.DS_Store
